@@ -30,9 +30,9 @@ ws.title = "الأفراد"
 ws.sheet_view.rightToLeft = True
 
 hdr = ["الرقم", "الاسم", "الجنس", "رقم الأب", "رقم الأم", "اسم الأب (إن كان من خارج الشجرة)",
-       "من أي زوجة", "الزوج / الزوجة", "متوفى", "سنة الميلاد", "سنة الوفاة",
+       "من أي زوجة", "الزوج / الزوجة", "متوفى", "تاريخ الميلاد", "تاريخ الوفاة",
        "أبناء لم تُسجَّل أسماؤهم", "ملاحظات", "الجيل (تلقائي)", "الاسم الكامل (تلقائي)"]
-widths = [14, 16, 11, 14, 14, 22, 15, 30, 9, 11, 11, 30, 30, 11, 50]
+widths = [14, 16, 11, 14, 14, 22, 15, 30, 9, 13, 13, 30, 30, 11, 50]
 F = "Arial"
 thin = Side(style="thin", color="BFBFBF")
 brd = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -52,10 +52,10 @@ ws.row_dimensions[1].height = 32
 for r, p in enumerate(order, 2):
     vals = [p["id"], p["name"], p["gender"], p["father"] or None, p["mother"] or None,
             p["father_txt"] or None, p["group"] or None, p["spouse"] or None,
-            "نعم" if p["dead"] else None, None, None, p["unknown"] or None, " · ".join(v for v in ([f"«{p['alias']}»"] if p.get("alias") else []) + [p["notes"]] if v) or None]
+            "نعم" if p["dead"] else None, p.get("born") or None, p.get("died") or None, p["unknown"] or None, " · ".join(v for v in ([f"«{p['alias']}»"] if p.get("alias") else []) + [p["notes"]] if v) or None]
     for c, v in enumerate(vals, 1):
         cell = ws.cell(row=r, column=c, value=v)
-        if c in (1, 4, 5):
+        if c in (1, 4, 5, 10, 11):
             cell.number_format = "@"
     # الجيل: يبحث عن الأب أو الأم في الصفوف التي فوقه
     ws.cell(row=r, column=14, value=(
@@ -95,7 +95,7 @@ lines = [
     ("4) العمودان الرماديان «الجيل» و«الاسم الكامل» يُحسبان تلقائياً — انسخ الصيغة من الصف الذي فوقه ولا تكتب فيهما.", False),
     ("5) يجب أن يكون صف الأب أو الأم فوق صف الابن (وهذا يحدث تلقائياً عند الإضافة في الأسفل).", False),
     ("6) إن عرفت أن لشخص أبناء لكن لا تعرف أسماءهم، اكتب ذلك في عمود «أبناء لم تُسجَّل أسماؤهم» في صفه، مثل: بنتان وولد.", False),
-    ("7) عمود «متوفى»: اختر «نعم» لمن توفي رحمه الله.", False),
+    ("7) عمود «متوفى»: اختر «نعم» لمن توفي رحمه الله، واكتب تاريخ وفاته في «تاريخ الوفاة» إن عُرف (اليوم/الشهر/السنة، أو السنة وحدها).", False),
     ("8) إن لم تعرف معلومة اتركها فارغة.", False),
     ("", False),
     ("الأعمدة", True),
