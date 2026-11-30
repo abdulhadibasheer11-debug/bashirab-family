@@ -747,7 +747,7 @@ function viewPerson(id){
   if (father) sibs = kidsOf(father).filter(k => k.id !== p.id);
   else if (mother) sibs = kidsOf(mother).filter(k => k.id !== p.id);
   // تجميع الأبناء حسب الزوجة
-  const kg = {}; kids.forEach(k => (kg[k.group || ""] ||= []).push(k));
+  const kg = kidGroups(p, kids);
   const facts = [];
   const br = branchOf(p.id);
   if (br && br !== p.id) facts.push(`<span class="fact branch" style="--bc:${bcol(br)}"><span class="bdot"></span><a href="${tid(br)}">فرع ${esc(P[br].name)}</a></span>`);
@@ -801,11 +801,27 @@ function viewPerson(id){
 // سطر الإرشاد يظهر في أول زيارتين للصفحة فقط
 const HINTS = {};
 function HINT(k){ if (k in HINTS) return HINTS[k]; let n = 0; try { n = +localStorage.getItem("bashirab_hint_" + k) || 0; localStorage.setItem("bashirab_hint_" + k, n + 1); } catch (e) {} return HINTS[k] = n < 2; }
+// تجميع أبناء شخص حسب الطرف الآخر: إن كان الطرف الآخر في الشجرة ووصف «group» مكتوب من جهة الوالد الآخر، نصفه من جهة صاحب الصفحة
+function kidGroups(h, kids){
+  const fem = isF(h), raw = {};
+  kids.forEach(k => {
+    const o = fem ? k.father : k.mother, other = o && o !== h.id && P[o] ? P[o] : null;
+    let g = k.group || "";
+    if (other) {
+      const fits = fem ? (/^الزوج[ ]/.test(g) || /^الزوج:/.test(g) || g.startsWith("من ")) : g.startsWith("الزوجة");
+      if (!fits) g = "\u0000" + (fem ? "الزوج: " : "الزوجة: ") + shortName(other, 3);
+    }
+    (raw[g] ||= []).push(k);
+  });
+  const keys = Object.keys(raw).sort((a, b) => (b.startsWith("\u0000") ? 1 : 0) - (a.startsWith("\u0000") ? 1 : 0)), out = {};
+  keys.forEach(g => { const gen = g.startsWith("\u0000"); out[gen ? (keys.length > 1 ? g.slice(1) : "") : g] = raw[g]; });
+  return out;
+}
 function upChain(p){ const out = []; let q = upParent(p); while (q) { out.unshift(q); q = upParent(q); } return out; }
 function viewTree(at, home){
   at = at && P[at] ? at : ROOT;
   const h = P[at], kids = kidsOf(h), nd = descendants(at).size, isRoot = at === ROOT;
-  const kg = {}; kids.forEach(k => (kg[k.group || ""] ||= []).push(k));
+  const kg = kidGroups(h, kids);
   const card = k => tcardHtml(k, at === MAIN || isRoot);
   const grpLbl = g => g + (g.startsWith("الزوجة") && !g.includes("(") && !g.includes(":") && (at === MAIN || isRoot) ? " (الاسم غير معروف)" : "");
   const path = upChain(h);
