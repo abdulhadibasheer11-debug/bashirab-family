@@ -472,7 +472,11 @@ section[tabindex="-1"]:focus{outline:none}
 .hero.c .hero-search input{padding:12px 16px}
 .hero-me{display:inline-block;margin-top:10px;color:#f5e6b0;font-size:15px}
 .tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:30px}
-.tbar .tpath{margin:0}
+.tbar .tpath{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tbar .tpath.ov{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.tbar .tpath::-webkit-scrollbar{display:none}
+.tbar .tpath a,.tbar .tpath b{flex:none}
+.tbar>:not(.tpath){flex:none}
 .thint{font-size:14.5px;color:var(--muted)}
 .tbtns{display:flex;gap:6px;flex:none}
 button.tlist{font:inherit;font-size:14px;cursor:pointer}
@@ -767,7 +771,7 @@ function viewPerson(id){
   app.innerHTML = `
     <nav class="crumbs" aria-label="النسب">${anc.map(a => `<a href="${hashOf(a.id)}">${esc(a.name)}</a> ‹`).join(" ")} <b aria-current="page">${esc(p.name)}</b></nav>
     <div class="panel"><div class="pcard">
-      <div class="avatar ${G[p.gender]} ${br ? "bc" : ""}" ${br ? `style="--bc:${bcol(br)}"` : ""} aria-hidden="true">${esc((p.name.replace(/^(ال|عبد ال?)/, "") || p.name).charAt(0))}</div>
+      <div class="avatar ${G[p.gender]} ${br ? "bc" : ""}" ${br ? `style="--bc:${bcol(br)}"` : ""} aria-hidden="true">${esc((p.name.replace(/^ال(?=..)/, "") || p.name).charAt(0))}</div>
       <div style="flex:1;min-width:220px">
         <h1 class="pname" tabindex="-1" id="ptitle">${esc(nm(p))}</h1>
         ${p.dead ? `<div class="prh">${isF(p) ? "رحمها" : "رحمه"} الله</div>` : p.missing ? `<div class="prh">مفقود</div>` : ""}
@@ -775,7 +779,7 @@ function viewPerson(id){
         <div class="facts">${facts.join("")}</div>
         ${meBox(p)}
       </div>
-      <div class="chips"><a class="btn ghost" href="#relation" onclick="REL.a='${p.id}'">صلة القرابة مع…</a>
+      <div class="chips"><a class="btn ghost" href="#relation" onclick="REL.a='${p.id}'">${isF(p) ? "صلتها" : "صلته"} بشخص آخر</a>
       <a class="btn" href="${eid(p.id)}">✎ صحّح أو أضف عن ${esc(p.name)}</a></div>
     </div></div>
     <section class="panel" aria-label="الأسرة"><div class="mini">
@@ -783,18 +787,17 @@ function viewPerson(id){
       <div class="row"><span class="chip ${G[p.gender]} ${p.dead ? "dd" : ""} me" aria-hidden="true">${esc(nm(p))} ${symH(p)}${deadMark(p)}</span>
         ${spouses.map(s => `<span style="align-self:center;color:var(--f)" aria-hidden="true">⚭</span><span class="sr-only">${isF(p)?"زوجها":"زوجته"}:</span>` + chip(s, "", shortName(s,4))).join("")}</div>
     </div></section>
-    <div class="grid2">
-      <section class="panel"><h2 style="margin-top:0">الأبناء ${kids.length ? `<span class="cnt">(${AR(kids.length)})</span>` : ""}</h2>
+    <div class="${(kids.length || p.unknown) && sibs.length ? "grid2" : ""}">
+      ${kids.length || p.unknown ? `<section class="panel"><h2 style="margin-top:0">الأبناء ${kids.length ? `<span class="cnt">(${AR(kids.length)})</span>` : ""}</h2>
         ${kids.length ? Object.entries(kg).map(([g, ks]) => (g ? `<div class="grouplbl">${esc(g)}</div>` : "") +
           `<div class="chips">${ks.map(k => chip(k)).join("")}</div>`).join("") : ""}
         ${p.unknown ? `<div class="chips" style="margin-top:6px">${unk(p.unknown)}</div>
           <div class="askbox">هل تعرف أسماءهم؟ <a href="${eid(p.id)}">أضفها هنا</a>.</div>` : ""}
-        ${!kids.length && !p.unknown ? `<p class="empty">لا يوجد أبناء مسجلون.</p>` : ""}
-      </section>
-      <section class="panel"><h2 style="margin-top:0">الإخوة ${sibs.length ? `<span class="cnt">(${AR(sibs.length)})</span>` : ""}</h2>
+      </section>` : ""}
+      ${sibs.length ? `<section class="panel"><h2 style="margin-top:0">الإخوة ${sibs.length ? `<span class="cnt">(${AR(sibs.length)})</span>` : ""}</h2>
         ${sibs.length ? (() => { const sg = {}; sibs.forEach(s => { const k = (father && s.mother && P[s.mother]) ? "الأم: " + shortName(P[s.mother], 3) : (s.group || ""); (sg[k] ||= []).push(s); });
-          const ks = Object.keys(sg); return ks.map(g => (ks.length > 1 && g ? `<div class="grouplbl">${esc(g)}</div>` : "") + `<div class="chips">${sg[g].map(s => chip(s)).join("")}</div>`).join(""); })() : `<p class="empty">لا يوجد إخوة مسجلون.</p>`}
-      </section>
+          const ks = Object.keys(sg); return ks.map(g => (ks.length > 1 && g ? `<div class="grouplbl">${esc(g)}</div>` : "") + `<div class="chips">${sg[g].map(s => chip(s)).join("")}</div>`).join(""); })() : ""}
+      </section>` : ""}
     </div>`;
 }
 
@@ -862,6 +865,7 @@ function viewTree(at, home){
   const lb = document.getElementById("tlegend"), lp = document.getElementById("lgpop");
   lb.onclick = () => { lp.hidden = !lp.hidden; lb.setAttribute("aria-expanded", !lp.hidden); };
   app.querySelectorAll(".tkids .tcard").forEach((c, i) => c.style.setProperty("--i", Math.min(i, 14)));
+  app.querySelectorAll(".tbar .tpath").forEach(n => { n.classList.toggle("ov", n.scrollWidth > n.clientWidth + 2); n.scrollLeft = -n.scrollWidth; });   // يظهر آخر المسار (الشخص الحالي)
 }
 
 // ---------- الشجرة كقائمة (فرع واحد في كل مرة)
@@ -1836,7 +1840,7 @@ function viewAdmin(){
     </div>
 
     <h2>الملفات</h2>
-    <div class="chips"><a class="btn" href="${DATA.pdf}" download>كتاب العائلة PDF</a><a class="btn ghost" href="bashirab-family-data.xlsx" download>ملف Excel</a><a class="btn ghost" href="bashirab-family-edit.docx" download>نسخة Word للتعديل</a></div>
+    <div class="chips"><a class="btn" href="${DATA.pdf}" download>كتاب العائلة PDF</a><a class="btn ghost" href="bashirab-family-data.xlsx" download>ملف Excel</a><a class="btn ghost" href="bashirab-family-edit.docx" download>نسخة Word للتعديل</a><a class="btn ghost" href="bashirab-family.ged" download>ملف GEDCOM (لبرامج الأنساب)</a></div>
 
     <h2>التفاصيل</h2>
     <details class="adet"><summary>الأسئلة المعلّقة <span class="cnt">(${AR(pend.length)})</span></summary>

@@ -77,6 +77,8 @@
 
 - **١٥ ديسمبر:** حمزة طمبل 1.2.5.3 ⚭ رضى الطيب ساتي (group «الأم: رضى الطيب ساتي»): الطيب، طمبل، بسملة 1.2.5.3.3 (حلّت محل unknown «بنت»).
 
+- **١٥ ديسمبر (مراجعة الشكل):** صفحة الشخص: الحرف في الدائرة أول حرف من الاسم (يُتجاوز «ال» فقط؛ كان «عبد الهادي» يظهر «ه»)، زر «صلته/صلتها بشخص آخر»، وبطاقتا الأبناء والإخوة لا تظهران فارغتين. مسار الشجرة سطر واحد يُمرَّر أفقياً ويُظهر الشخص الحالي (class ov للتلاشي عند الفيض فقط). **GEDCOM:** export_gedcom.py يولّد bashirab-family.ged (أفراد الشجرة + الآباء والأمهات من خارجها أفراداً، عائلات FAM، اللقب NICK، الوفاة DEAT Y، الملاحظات والزوج NOTE، الرقم REFN؛ بلا تواريخ).
+
 ## أفكار مستقبلية (لم تُنفّذ)
 - **أصوات للموقع** (أجّلها المستخدم ٢٠ نوفمبر): الاقتراح المتفق عليه مبدئياً: أصوات للعبة تعمل افتراضياً (صحيح/خطأ/احتفال)، وصوت خفيف للشجرة مغلق افتراضياً، وزر 🔊/🔇 يُحفظ؛ تُولَّد بـ Web Audio لا بملفات.
 - نوع ثانٍ لأسئلة اللعبة: «إلى أي فرع ينتمي فلان؟».
@@ -85,7 +87,7 @@
 ## طريقة التحديث
 1. انسخ `source/*` إلى `/home/claude/family/` وأنشئ `/home/claude/family/out` و`/home/claude/family/site` (السكربتات تستخدم هذه المسارات).
 2. عدّل `data.py`.
-3. `python3 build_xlsx.py` (ثم recalc من مهارة xlsx) · `python3 build_pdf.py` ثم Chrome headless `--print-to-pdf` من book.html · `python3 export_json.py` ثم انسخ الكتاب إلى `bashirab-family-book.pdf` في الجذر، ثم أضف `<meta name="robots" content="noindex, nofollow">` واكتب الناتج إلى `index.html`. وانسخ `out/admin.html` إلى `admin.html` في الجذر.
+3. `python3 export_gedcom.py` ثم انسخ `out/bashirab-family.ged` إلى الجذر (رابطه في لوحة التحكم؛ بلا تواريخ) · `python3 build_xlsx.py` (ثم recalc من مهارة xlsx) · `python3 build_pdf.py` ثم Chrome headless `--print-to-pdf` من book.html · `python3 export_json.py` ثم انسخ الكتاب إلى `bashirab-family-book.pdf` في الجذر، ثم أضف `<meta name="robots" content="noindex, nofollow">` واكتب الناتج إلى `index.html`. وانسخ `out/admin.html` إلى `admin.html` في الجذر.
 4. افحص الصفحات بصرياً، ثم ارفع إلى main. GitHub Pages ينشر تلقائياً.
 5. احفظ نسخاً في مجلد العائلة على سطح المكتب إن كان جهازه متصلاً.
 
