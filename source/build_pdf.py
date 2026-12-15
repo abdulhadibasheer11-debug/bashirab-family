@@ -186,7 +186,6 @@ for g, ks in bg.items():
     for c in ks:
         subs = []
         if c["spouse"]: subs.append(f'{MAR} {E(c["spouse"])}')
-        if c["id"] == "1.10.1": subs.append("جد عبد الهادي")
         subs.append(f"صفحة {pg(famkey[c['id']])}" if c["id"] in famkey else "بياناتها في الإصدار القادم")
         chips += chip(c, subs, "big")
     blis.append(li(grp(g if ":" in g else g + " (الاسم غير معروف)"), below=stack(chips)))
@@ -216,7 +215,7 @@ def count_sub(p):
     if p["id"] == "1.10.1.5": return "لا أبناء"
     return f"الأبناء: {ar(n)} · صفحة {pg(refs.get(p['id'], 'others'))}" if n else ""
 mk = [li(node(c, [count_sub(c)])) for c in children("1.10.1")]
-page("mhd", tree(li(node(by_id["1.10.1"], ["ابن بشير · جد عبد الهادي"], "rootnode"), mk), 0.78) +
+page("mhd", tree(li(node(by_id["1.10.1"], ["ابن بشير"], "rootnode"), mk), 0.78) +
      note("أبناؤه من أم الملك بنت محمد عثمان. وعبد القادر الأول توفي صغيراً رحمه الله، فسُمّي أخوه عليه."),
      title="أسرة محمد بن بشير")
 
@@ -305,7 +304,7 @@ page("ch2", chead("ch2") +
      f'<div style="zoom:0.95"><div class="fam-top">{node(MO, ["ابن الجد محمد بشير"], "head")}</div>'
      f'<div class="fgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">{cards}</div></div>' +
      note("زوجة محمد عثمان فاطمة حمد وديدي، أم أبنائه. توفي منهم: زينب وعبد المنعم وأم الملك ومملكة وحسن، رحمهم الله. "
-          "زوج زينب الثاني علي خيري حفيد الجد من فرع خيري. أم الملك زوجة محمد بن بشير، جد عبد الهادي. "
+          "زوج زينب الثاني علي خيري حفيد الجد من فرع خيري. أم الملك زوجة محمد بن بشير. "
           "سليم بن مملكة تزوج صفاء بنت نعمات."),
      title="فرع محمد عثمان بن محمد بشير")
 
