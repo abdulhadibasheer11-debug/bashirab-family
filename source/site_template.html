@@ -571,7 +571,7 @@ function shortName(p, n=4){
   if (!p.father && !p.father_txt && p.mother) return p.name + (isF(p)?" بنت ":" ابن ") + P[p.mother].name;
   const parts = [p.name]; let q = p, w = p.name.split(" ").length;
   while (w < n && q.father && P[q.father]) { q = P[q.father]; parts.push(q.name); w += q.name.split(" ").length; }
-  if (w < n && !p.father && p.father_txt) parts.push(p.father_txt);
+  if (w < n && !q.father && q.father_txt) parts.push(q.father_txt);   // آخر جد معروف أبوه من خارج الشجرة
   return parts.join(" ");
 }
 function ancestorsLine(p){ const out=[]; let q=p; while(q.father && P[q.father]){q=P[q.father]; out.unshift(q);} return out; }
@@ -931,7 +931,7 @@ function FACTS(){
   const sameGf = ps.filter(p => { const f = upParent(p), g = f && upParent(f); return g && g.name === p.name && g.id !== ROOT; }).length;
   if (sameGf) out.push(`${AR(sameGf)} من أفراد العائلة سُمّوا باسم جدّهم تماماً، وهي عادة قديمة لإحياء اسم الجد.`);
   const al = ps.filter(p => p.alias).length;
-  out.push(`${AR(al)} من أفراد العائلة لهم ألقاب يُعرفون بها، مثل «حانجمت» و«عبدون» و«شامة».`);
+  out.push(`${AR(al)} من أفراد العائلة لهم ألقاب يُعرفون بها، مثل «حانجمد» و«عبدون» و«شامة».`);
   const rk = kidsOf(P[ROOT]).map(k => [k, descendants(k.id).size]).sort((a, b) => b[1] - a[1]);
   out.push(`أكبر فروع الجد بشير فرع <a href="${tid(rk[0][0].id)}">${esc(shortName(rk[0][0], 2))}</a> بذرية مسجلة ${AR(rk[0][1])} شخصاً، ويليه فرع ${esc(shortName(rk[1][0], 2))} (${AR(rk[1][1])}).`);
   const gens = Math.max(...ps.map(depthOf)) - 1;
