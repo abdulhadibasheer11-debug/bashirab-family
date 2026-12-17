@@ -81,6 +81,7 @@ main.fade{animation:fadein .22s ease}
 .results.show{display:block}
 .results button{display:block;width:100%;text-align:right;border:0;background:none;padding:9px 14px;font:inherit;cursor:pointer;border-bottom:1px solid #f0f2f3}
 .results button:hover,.results button.act{background:#f2f7f8}
+.results .rmore{text-align:center;color:var(--accent,#1f5b6b);font-weight:700;background:#f4f8f9}
 .rnote{padding:8px 14px;font-size:14px;color:var(--muted);background:#fafbfb}
 .results small{color:var(--muted);display:block;font-size:13.5px}
 main{max-width:1000px;margin:auto;padding:22px 16px 60px}
@@ -126,6 +127,7 @@ h2{font-size:19px;margin:28px 0 10px;color:var(--teal)}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}.pname{font-size:23px}h1{font-size:28px}}
 .mini{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0}
 .mini .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mini .gp .chip{opacity:.8;font-size:14.5px}
 .mini .vline{width:1.5px;height:18px;background:#9fb0b5}
 .mini .me{font-size:17px;font-weight:700;padding:7px 16px;box-shadow:0 0 0 2.5px var(--gold)}
 .tree ul{list-style:none;margin:0;padding-right:20px;border-right:1.5px solid #cdd7da}
@@ -636,28 +638,30 @@ function searchList(q){
   scored.sort((x, y) => x.s - y.s || x.len - y.len);
   // إن وُجد من يبدأ اسمه بما كُتب، لا نعرض من يرد الاسم في نسبه فقط
   if (scored.length && scored[0].s <= 2) scored.splice(0, scored.length, ...scored.filter(x => x.s <= 2));
-  return {items: scored.slice(0, MAXR).map(x => x.p), more: Math.max(0, scored.length - MAXR), fuzzy: scored.length && scored[0].s >= 4};
+  return {items: scored.map(x => x.p), more: Math.max(0, scored.length - MAXR), fuzzy: scored.length && scored[0].s >= 4};
 }
 function wireSearch(box, onPick){
   const inp = box.querySelector("input"), res = box.querySelector(".results");
-  let items = [], more = 0, fuzzy = false;
+  let items = [], more = 0, fuzzy = false, lim = MAXR;
   const live = document.getElementById("live");
+  const brTxt = p => { const b = branchOf(p.id); return b && b !== p.id ? ` · فرع ${P[b].name}` : ""; };
   const draw = () => {
+    const shown = items.slice(0, lim), rest = items.length - shown.length;
     res.innerHTML = (fuzzy ? `<div class="rnote">لم نجد الاسم كما كُتب، هل تقصد:</div>` : "") +
-      items.map((p,i) => `<button data-i="${i}">${esc(nm(p))} ${deadMark(p)}<small>${esc(shortName(p,6))}</small></button>`).join("")
-      + (more ? `<div class="rnote">وهناك ${AR(more)} غيرهم. اكتب اسم الأب بعد الاسم لتضييق البحث.</div>` : "")
+      shown.map((p,i) => `<button data-i="${i}">${esc(nm(p))} ${deadMark(p)}<small>${esc(shortName(p,6) + brTxt(p))}</small></button>`).join("")
+      + (rest ? `<button type="button" class="rmore" data-more="1">عرض المزيد (${AR(rest)})</button>` : "")
       || (inp.value.trim() ? `<div class="rnote">لا توجد نتائج. اكتب الاسم الأول فقط.</div>` : "");
     res.classList.toggle("show", !!inp.value.trim());
   };
   const say = () => {
     if (!inp.value.trim()) { live.textContent = ""; return; }
     if (!items.length) { live.textContent = "لا توجد نتائج"; return; }
-    const n = items.length + more;
+    const n = items.length;
     live.textContent = (fuzzy ? "لم نجد الاسم كما كُتب، وهناك أسماء قريبة. " : "") +
-      (n === 1 ? `نتيجة واحدة: ${shortName(items[0], 5)}.` : `${nRes(n)}` + (more ? "، اكتب اسم الأب لتضييق البحث." : "."));
+      (n === 1 ? `نتيجة واحدة: ${shortName(items[0], 5)}.` : `${nRes(items.length)}.`);
   };
   let t;
-  inp.addEventListener("input", () => { ({items, more, fuzzy} = searchList(inp.value)); draw(); clearTimeout(t); t = setTimeout(say, 350); });
+  inp.addEventListener("input", () => { ({items, more, fuzzy} = searchList(inp.value)); lim = MAXR; draw(); clearTimeout(t); t = setTimeout(say, 350); });
   res.addEventListener("keydown", e => {
     const bs = [...res.querySelectorAll("button[data-i]")], i = bs.indexOf(document.activeElement);
     if (e.key === "ArrowDown") { (bs[i+1] || bs[i]).focus(); e.preventDefault(); }
@@ -665,7 +669,10 @@ function wireSearch(box, onPick){
     else if (e.key === "Escape") { inp.focus(); res.classList.remove("show"); }
     else if (e.key === "Enter" && i >= 0) { e.preventDefault(); pick(items[i]); }
   });
-  res.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) pick(items[+b.dataset.i]); });
+  res.addEventListener("mousedown", e => { if (e.target.closest(".rmore")) e.preventDefault(); });   // لا يُغلق القائمة
+  res.addEventListener("click", e => {
+    if (e.target.closest(".rmore")) { const n0 = Math.min(lim, items.length); lim += 20; draw(); const bs = res.querySelectorAll("button[data-i]"); if (bs[n0]) bs[n0].focus(); return; }
+    const b = e.target.closest("button[data-i]"); if (b) pick(items[+b.dataset.i]); });
   inp.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { const b = res.querySelector("button[data-i]"); if (b) { b.focus(); e.preventDefault(); } }
     else if (e.key === "Enter") {
@@ -673,7 +680,7 @@ function wireSearch(box, onPick){
       ({items, more, fuzzy} = searchList(inp.value)); draw();
       if (items.length === 1 && !fuzzy) pick(items[0]);          // نتيجة واحدة مؤكدة: تُختار مباشرة
       else if (items.length) { res.querySelector("button[data-i]").focus();   // أكثر من نتيجة: ننقل إلى القائمة ليختار
-        live.textContent = `${nRes(items.length + more)}، اختر منها.`; }
+        live.textContent = `${nRes(items.length)}، اختر منها.`; }
       else say();
     }
     else if (e.key === "Escape") { res.classList.remove("show"); }
@@ -766,6 +773,11 @@ function viewPerson(id){
   }
   const parentsRow = [father ? chip(father) : (p.father_txt ? `<span class="chip m">${esc(p.father_txt)}</span>` : ""),
                       mother ? chip(mother) : ""].filter(Boolean).join("");
+  // الأجداد: أبوا الأب وأبوا الأم، ومن ليس في الشجرة يُكتب اسمه نصاً
+  const gpar = x => !x ? [] : [x.father && P[x.father] ? chip(P[x.father]) : (x.father_txt ? `<span class="chip m">${esc(x.father_txt)}</span>` : ""),
+                                x.mother && P[x.mother] ? chip(P[x.mother]) : ""].filter(Boolean);
+  const gps = [...gpar(father), ...gpar(mother)];
+  const gpRow = gps.join("");
   const kidsRow = kids.map(k => chip(k)).join("") + (p.unknown ? unk(p.unknown) : "");
   app.innerHTML = `
     <nav class="crumbs" aria-label="النسب">${anc.map(a => `<a href="${hashOf(a.id)}">${esc(a.name)}</a> ‹`).join(" ")} <b aria-current="page">${esc(p.name)}</b></nav>
@@ -778,10 +790,11 @@ function viewPerson(id){
         <div class="facts">${facts.join("")}</div>
         ${meBox(p)}
       </div>
-      <div class="chips"><a class="btn ghost" href="#relation" onclick="REL.a='${p.id}'">${isF(p) ? "صلتها" : "صلته"} بشخص آخر</a>
+      <div class="chips">${kids.length ? `<a class="btn ghost" href="${tid(p.id)}">🌳 ${isF(p) ? "فرعها" : "فرعه"} في الشجرة</a>` : ""}<a class="btn ghost" href="#relation" onclick="REL.a='${p.id}'">${isF(p) ? "صلتها" : "صلته"} بشخص آخر</a>
       <a class="btn" href="${eid(p.id)}">✎ صحّح أو أضف عن ${esc(p.name)}</a></div>
     </div></div>
     <section class="panel" aria-label="الأسرة"><div class="mini">
+      ${gpRow ? `<div class="row gp"><span class="sr-only">${gps.length > 2 ? "الأجداد" : gps.length > 1 ? "الجدّان" : "الجد"}:</span>${gpRow}</div><div class="vline"></div>` : ""}
       ${parentsRow ? `<div class="row"><span class="sr-only">الوالدان:</span>${parentsRow}</div><div class="vline"></div>` : ""}
       <div class="row"><span class="chip ${G[p.gender]} ${p.dead ? "dd" : ""} me" aria-hidden="true">${esc(nm(p))} ${symH(p)}${deadMark(p)}</span>
         ${spouses.map(s => `<span style="align-self:center;color:var(--f)" aria-hidden="true">⚭</span><span class="sr-only">${isF(p)?"زوجها":"زوجته"}:</span>` + chip(s, "", shortName(s,4))).join("")}</div>
@@ -847,7 +860,7 @@ function viewTree(at, home){
   app.innerHTML = (home ? heroHtml() : "") + `
     <div class="tview">
       <div class="tbar">${path.length ? `<nav class="tpath" aria-label="المسار">${path.map(a => `<a href="${tid(a.id)}">${esc(a.name)}</a>`).join(" ‹ ")} ‹ <b>${esc(h.name)}</b></nav>` : `<span class="thint">${HINT("tree") ? "اضغط أي اسم لتنزل إلى أبنائه" : ""}</span>`}
-        <span class="tbtns"><button type="button" class="tlist" id="tlegend" aria-expanded="false">؟ الرموز</button><a class="tlist" href="#list-${at.replace(/\./g, "-")}">☰ قائمة</a></span></div>
+        <span class="tbtns">${(() => { const me = ME.get(); if (!me) return ""; const t = P[me].kids.length ? me : (upParent(P[me]) || P[me]).id; return t !== at ? `<a class="tlist" href="${tid(t)}">⌂ فرعي</a>` : ""; })()}<button type="button" class="tlist" id="tlegend" aria-expanded="false">؟ الرموز</button><a class="tlist" href="#list-${at.replace(/\./g, "-")}">☰ قائمة</a></span></div>
       <div class="lgpop" id="lgpop" hidden>
         <div class="lgrow"><span class="lgc m">اسم</span><span class="lgc f">اسم</span> الأزرق للذكور، والوردي للإناث</div>
         <div class="lgrow"><span class="lgc dd">اسم <span class="dead">(ر)</span></span> (ر) تعني رحمه الله، والبطاقة الرمادية لمتوفى</div>
@@ -1397,6 +1410,7 @@ function renderRoute(vt){
   else if (h === "admin") { v = "admin"; viewAdmin(); }
   else if (h.startsWith("e-")) { v = "editfam"; viewEditFamily(h.slice(2).replace(/-/g, ".")); }
   else { viewTree(ROOT, true); showA2HS(); }
+  if (EDIT.on && !EDIT.ops.length && !["tree", "editfam", "edit", "edits"].includes(v)) { EDIT.on = false; EDIT.save(); }
   renderMeBar(v); renderEditBar(v);
   const isHome = v === "tree" && (h === "" || h === "tree");
   document.getElementById("topsearch").style.display = isHome ? "none" : "";
