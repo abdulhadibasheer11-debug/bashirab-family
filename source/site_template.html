@@ -110,7 +110,8 @@ h2{font-size:19px;margin:28px 0 10px;color:var(--teal)}
 .deadfull{font-size:.45em;color:#6b777b;font-weight:500;vertical-align:middle}
 .chip.m.dd,.chip.f.dd,.chip.u.dd{border-color:#97a2a6;background:#eceeee}
 .grouplbl{font-size:14px;color:var(--muted);margin:10px 0 6px}
-.crumbs{font-size:15px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.crumbs{font-size:15px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;align-items:center;padding-bottom:2px}
+.crumbs::-webkit-scrollbar{display:none}
 .crumbs a{text-decoration:none;color:var(--teal2)}
 .crumbs a:hover{text-decoration:underline}
 .pcard{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
@@ -128,13 +129,15 @@ h2{font-size:19px;margin:28px 0 10px;color:var(--teal)}
 .mini{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0}
 .mini .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .mini .gp .chip{opacity:.8;font-size:14.5px}
+.mini .spg{display:inline-flex;gap:6px;align-items:center}
+.mini .spl{font-size:13.5px;color:var(--muted)}
 .mini .vline{width:1.5px;height:18px;background:#9fb0b5}
 .mini .me{font-size:17px;font-weight:700;padding:7px 16px;box-shadow:0 0 0 2.5px var(--gold)}
 .tree ul{list-style:none;margin:0;padding-right:20px;border-right:1.5px solid #cdd7da}
 .tree>ul{padding-right:0;border:0}
 .tree li{margin:4px 0;position:relative}
 .tree li>.ln{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tog{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--teal);flex:none}
+.tog{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--teal);flex:none}
 .tog.ph{visibility:hidden}
 .cnt{font-size:13.5px;color:var(--muted)}
 .alsonote{font-size:13.5px;color:var(--gold)}
@@ -152,7 +155,7 @@ h2{font-size:19px;margin:28px 0 10px;color:var(--teal)}
 ol.miss{padding-right:20px}
 ol.miss li{margin-bottom:8px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14.5px;color:var(--muted);align-items:center}
-footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:14px;text-align:center}
+footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:14px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px}
 .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border-radius:10px;padding:8px 16px;font-size:15.5px;border:0;cursor:pointer;font:inherit}
 .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line)}
 .empty{color:var(--muted);font-size:15px}
@@ -202,7 +205,7 @@ footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--muted);font-
 .bcard.bc:before{background:var(--bc)}
 .bdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bc);margin-inline-end:6px;vertical-align:middle}
 .fact.branch{background:color-mix(in srgb,var(--bc) 14%,#fff);color:var(--ink)}
-.fact.branch a{text-decoration:none;font-weight:600}
+.fact.branch a{text-decoration:none;font-weight:600;display:inline-block;padding:6px 0}
 .avatar.bc{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--bc)}
 .hometree{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .hometree .htop{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
@@ -260,6 +263,9 @@ footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--muted);font-
 .rank li span:first-of-type{flex:1}
 .rank .v{color:var(--muted);font-size:14px}
 h1.pname{font-family:inherit;color:var(--ink)}
+#mebar{position:relative;z-index:30}
+.hero-me[hidden]{display:none!important}
+#mebar .linkbtn{min-height:40px;padding:0 8px}
 #mebar .mewrap{max-width:1000px;margin:auto;padding:8px 16px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #mebar .meline{background:var(--gold-bg);border-bottom:1px solid #ecdca6;color:var(--ink)}
 #mebar .meline a{color:var(--teal);font-weight:700;text-decoration:none}
@@ -275,7 +281,7 @@ h1.pname{font-family:inherit;color:var(--ink)}
 .mebox .melbl{font-size:14px;color:#8a6d12;font-weight:700;margin-bottom:2px}
 .mebox .mel{font-size:16.5px;font-weight:700;color:var(--teal)}
 .mebox .mside{display:block;font-size:14px;color:var(--muted);font-weight:400;margin:-2px 0 4px}
-.mebox a{font-size:14.5px;color:var(--teal2)}
+.mebox a{font-size:14.5px;color:var(--teal2);display:inline-block;padding:9px 0}
 .fixform{display:flex;flex-direction:column;gap:14px;max-width:620px}
 .fld label{display:block;font-size:15.5px;margin-bottom:4px;font-weight:500}
 .fld input,.fld select,.fld textarea{width:100%;padding:9px 12px;border:1px solid #b9c6ca;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
@@ -322,8 +328,11 @@ footer a{color:var(--teal2)}
 @media(max-width:700px){#editbar .ewrap{font-size:15px}.ebtns button{font-size:16px}}
 #efab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:19;background:#1d5c3f;color:#fff;border-radius:999px;padding:13px 24px;font-size:16.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.28);text-decoration:none;white-space:nowrap;display:flex;gap:8px;align-items:center}
 #efab[hidden]{display:none}
+.ferr{color:#b3261e;font-size:15px;font-weight:600;margin-top:6px;width:100%}
+
 #efab .fabn{background:#fff;color:#1d5c3f;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;padding:0 6px}
 body.hasfab #foot{padding-bottom:90px}
+body.hasfab #app{padding-bottom:40px}
 @media(max-width:700px){#efab{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .ef h2{margin:0 0 12px;font-size:19px}
 .ef .fld input,.ef .fld textarea{font-size:17px;padding:11px 13px}
@@ -635,7 +644,8 @@ function searchList(q){
                           ...[k.line, k.mline].filter(Boolean).map(l => editDist(q, l.slice(0, Math.max(q.length - 1, 1)))));
       if (dd <= tol) scored.push({p, s: 4 + dd, len: k.line.length}); });
   }
-  scored.sort((x, y) => x.s - y.s || x.len - y.len);
+  const dep = p => p.id.split(".").length;   // الأقدم جيلاً أولاً عند التساوي (محمد بشير قبل أحفاده)
+  scored.sort((x, y) => x.s - y.s || dep(x.p) - dep(y.p) || x.len - y.len);
   // إن وُجد من يبدأ اسمه بما كُتب، لا نعرض من يرد الاسم في نسبه فقط
   if (scored.length && scored[0].s <= 2) scored.splice(0, scored.length, ...scored.filter(x => x.s <= 2));
   return {items: scored.map(x => x.p), more: Math.max(0, scored.length - MAXR), fuzzy: scored.length && scored[0].s >= 4};
@@ -724,13 +734,15 @@ function tcardHtml(k, colored){
       <span class="tn">${esc(nm(k))} ${symH(k)}${deadMark(k)}</span>
       ${EDIT.on && !n ? `<span class="tk">✎ صحّح أو أضف</span>` : n ? `<span class="tk"><span class="tleaves" aria-hidden="true">${"<i></i>".repeat(d >= 200 ? 5 : d >= 60 ? 4 : d >= 16 ? 3 : d >= 4 ? 2 : 1)}</span><span class="tgo" aria-hidden="true">‹</span></span>` : ""}</a>`;
 }
+// «زوجته: …» / «زوجاته: …» / «زوجها: …» بدل الرمز ⚭ الذي لا يعرفه كثيرون
+const spLbl = p => isF(p) ? "زوجها" : (/،|ثم/.test(p.spouse || "") ? "زوجاته" : "زوجته");
 const plural = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n <= 10 ? `${AR(n)} ${few}` : `${AR(n)} ${many}`;
 const app = document.getElementById("app");
 // ---------- الواجهة: الموقع يفتح على الشجرة مباشرة (الجد بشير وأبناؤه)، وفوقها العنوان والبحث
 function heroHtml(){
   const me = ME.get();
   return `<section class="hero c">
-      <div class="hc-top"><h1 class="hero-t">عائلة البشيراب</h1><span class="hero-sub">ذرية الجد بشير · ${AR(DATA.people.length)} فرداً</span></div>
+      <div class="hc-top"><h1 class="hero-t">عائلة البشيراب</h1><span class="hero-sub">${AR(DATA.people.length - 1)} من ذرية الجد بشير</span></div>
       <div class="searchbox hero-search" id="herosearch"><input type="search" placeholder="ابحث عن أي اسم في العائلة…" aria-label="ابحث عن اسم في العائلة" autocomplete="off"><div class="results"></div></div>
       ${me ? "" : `<a href="#" id="heroMe" class="hero-me">هل أنت من العائلة؟ اعرف صلتك بها ›</a>`}
     </section>`;
@@ -762,8 +774,8 @@ function viewPerson(id){
   const facts = [];
   const br = branchOf(p.id);
   if (br && br !== p.id) facts.push(`<span class="fact branch" style="--bc:${bcol(br)}"><span class="bdot"></span><a href="${tid(br)}">فرع ${esc(P[br].name)}</a></span>`);
-  if (p.spouse) facts.push(`<span class="fact">⚭ ${esc(p.spouse)}</span>`);
-  if (p.notes) facts.push(`<span class="fact">${esc(p.notes)}</span>`);
+  if (p.spouse) facts.push(`<span class="fact">${spLbl(p)}: ${esc(p.spouse)}</span>`);
+  if (p.notes && !(p.spouse && /^له (زوجتان|ثلاث زوجات|أربع زوجات)$/.test(p.notes))) facts.push(`<span class="fact">${esc(p.notes)}</span>`);   // لا نكرر عدد الزوجات بجانب أسمائهن
   if (p.unknown) facts.push(`<span class="fact warn">؟ أبناء لم تُسجَّل أسماؤهم: ${esc(p.unknown)}</span>`);
   const nd = descendants(p.id).size;
   if (nd > p.kids.length) facts.push(`<span class="fact">${isF(p) ? "ذريتها" : "ذريته"} المسجلة: ${AR(nd)}</span>`);
@@ -773,32 +785,31 @@ function viewPerson(id){
   }
   const parentsRow = [father ? chip(father) : (p.father_txt ? `<span class="chip m">${esc(p.father_txt)}</span>` : ""),
                       mother ? chip(mother) : ""].filter(Boolean).join("");
-  // الأجداد: أبوا الأب وأبوا الأم، ومن ليس في الشجرة يُكتب اسمه نصاً
-  const gpar = x => !x ? [] : [x.father && P[x.father] ? chip(P[x.father]) : (x.father_txt ? `<span class="chip m">${esc(x.father_txt)}</span>` : ""),
-                                x.mother && P[x.mother] ? chip(P[x.mother]) : ""].filter(Boolean);
+  // الجدّان: أبو الأب وأبو الأم (سطر واحد لا يلتف على الجوال؛ الجدات في صفحتي الوالدين)
+  const gpar = x => !x ? [] : [x.father && P[x.father] ? chip(P[x.father]) : (x.father_txt ? `<span class="chip m">${esc(x.father_txt)}</span>` : "")].filter(Boolean);
   const gps = [...gpar(father), ...gpar(mother)];
   const gpRow = gps.join("");
   const kidsRow = kids.map(k => chip(k)).join("") + (p.unknown ? unk(p.unknown) : "");
   app.innerHTML = `
-    <nav class="crumbs" aria-label="النسب">${anc.map(a => `<a href="${hashOf(a.id)}">${esc(a.name)}</a> ‹`).join(" ")} <b aria-current="page">${esc(p.name)}</b></nav>
+    ${anc.length ? `<nav class="crumbs" aria-label="النسب">${anc.map(a => `<a href="${hashOf(a.id)}">${esc(a.name)}</a> ‹`).join(" ")} <b aria-current="page">${esc(p.name)}</b></nav>` : ""}
     <div class="panel"><div class="pcard">
       <div class="avatar ${G[p.gender]} ${br ? "bc" : ""}" ${br ? `style="--bc:${bcol(br)}"` : ""} aria-hidden="true">${esc((p.name.replace(/^ال(?=..)/, "") || p.name).charAt(0))}</div>
       <div style="flex:1;min-width:220px">
         <h1 class="pname" tabindex="-1" id="ptitle">${esc(nm(p))}</h1>
         ${p.dead ? `<div class="prh">${isF(p) ? "رحمها" : "رحمه"} الله</div>` : p.missing ? `<div class="prh">مفقود</div>` : ""}
-        <div class="full">${esc(shortName(p, 8))}</div>
+        ${shortName(p, 8) !== p.name ? `<div class="full">${esc(shortName(p, 8))}</div>` : ""}
         <div class="facts">${facts.join("")}</div>
         ${meBox(p)}
       </div>
       <div class="chips">${kids.length ? `<a class="btn ghost" href="${tid(p.id)}">🌳 ${isF(p) ? "فرعها" : "فرعه"} في الشجرة</a>` : ""}<a class="btn ghost" href="#relation" onclick="REL.a='${p.id}'">${isF(p) ? "صلتها" : "صلته"} بشخص آخر</a>
       <a class="btn" href="${eid(p.id)}">✎ صحّح أو أضف عن ${esc(p.name)}</a></div>
     </div></div>
-    <section class="panel" aria-label="الأسرة"><div class="mini">
-      ${gpRow ? `<div class="row gp"><span class="sr-only">${gps.length > 2 ? "الأجداد" : gps.length > 1 ? "الجدّان" : "الجد"}:</span>${gpRow}</div><div class="vline"></div>` : ""}
+    ${(gpRow || parentsRow || spouses.length) ? `<section class="panel" aria-label="الأسرة"><div class="mini">
+      ${gpRow ? `<div class="row gp"><span class="sr-only">${gps.length > 1 ? "الجدّان" : "الجد"}:</span>${gpRow}</div><div class="vline"></div>` : ""}
       ${parentsRow ? `<div class="row"><span class="sr-only">الوالدان:</span>${parentsRow}</div><div class="vline"></div>` : ""}
       <div class="row"><span class="chip ${G[p.gender]} ${p.dead ? "dd" : ""} me" aria-hidden="true">${esc(nm(p))} ${symH(p)}${deadMark(p)}</span>
-        ${spouses.map(s => `<span style="align-self:center;color:var(--f)" aria-hidden="true">⚭</span><span class="sr-only">${isF(p)?"زوجها":"زوجته"}:</span>` + chip(s, "", shortName(s,4))).join("")}</div>
-    </div></section>
+        ${spouses.map(s => `<span class="spg"><span class="spl">${isF(p)?"زوجها":"زوجته"}</span>` + chip(s, "", shortName(s,4)) + `</span>`).join("")}</div>
+    </div></section>` : ""}
     <div class="${(kids.length || p.unknown) && sibs.length ? "grid2" : ""}">
       ${kids.length || p.unknown ? `<section class="panel"><h2 style="margin-top:0">الأبناء ${kids.length ? `<span class="cnt">(${AR(kids.length)})</span>` : ""}</h2>
         ${kids.length ? Object.entries(kg).map(([g, ks]) => (g ? `<div class="grouplbl">${esc(g)}</div>` : "") +
@@ -811,6 +822,7 @@ function viewPerson(id){
           const ks = Object.keys(sg); return ks.map(g => (ks.length > 1 && g ? `<div class="grouplbl">${esc(g)}</div>` : "") + `<div class="chips">${sg[g].map(s => chip(s)).join("")}</div>`).join(""); })() : ""}
       </section>` : ""}
     </div>`;
+  app.querySelectorAll(".crumbs").forEach(n => { n.scrollLeft = -n.scrollWidth; });   // سطر واحد يُظهر آخره (الشخص الحالي)
 }
 
 // ---------- الشجرة التفاعلية: الشخص المختار رأسٌ وتحته أبناؤه
@@ -847,13 +859,13 @@ function viewTree(at, home){
     ? `<a class="thead root" data-id="${at}" href="${hashOf(at)}"><span class="hcrown" aria-hidden="true">✦</span>
         ${home ? `<b class="thn">${esc(h.name)}</b>` : `<h1 class="thn">${esc(h.name)}</h1>`}
         ${h.dead ? `<span class="trh">رحمه الله</span>` : ""}
-        <span class="ths">الجد الأكبر · ${AR(kids.length)} من الأبناء والبنات · ذريته المسجلة ${AR(nd)}</span></a>`
+        <span class="ths">الجد الأكبر · ${plural(kids.length, "ابن واحد", "ابنان", "أبناء", "ابناً")} · ذريته المسجلة ${AR(nd)}</span></a>`
     : `<div class="thead ${G[h.gender]} ${h.dead ? "dd" : ""}" data-id="${at}">
         <h1 class="thn">${esc(nm(h))}</h1>
         ${h.dead ? `<div class="trh">${isF(h) ? "رحمها" : "رحمه"} الله</div>` : h.missing ? `<div class="trh">مفقود</div>` : ""}
         <div class="ths">${esc(shortName(h, 6))}</div>
         <div class="tgen">${GENNAME(depthOf(h))} من الجد بشير</div>
-        ${h.spouse ? `<div class="ths">⚭ ${esc(h.spouse)}</div>` : ""}
+        ${h.spouse ? `<div class="ths">${spLbl(h)}: ${esc(h.spouse)}</div>` : ""}
         <div class="thc">${kidsTxt}${nd > kids.length ? ` · ذرية مسجلة ${AR(nd)}` : ""}</div>
         <div class="chips"><a class="btn ghost sm" href="${hashOf(at)}">${isF(h) ? "صفحتها" : "صفحته"}</a><a class="btn ghost sm" href="${eid(at)}">✎ صحّح أو أضف</a></div>
       </div>`;
@@ -864,7 +876,7 @@ function viewTree(at, home){
       <div class="lgpop" id="lgpop" hidden>
         <div class="lgrow"><span class="lgc m">اسم</span><span class="lgc f">اسم</span> الأزرق للذكور، والوردي للإناث</div>
         <div class="lgrow"><span class="lgc dd">اسم <span class="dead">(ر)</span></span> (ر) تعني رحمه الله، والبطاقة الرمادية لمتوفى</div>
-        <div class="lgrow"><span class="tleaves"><i></i><i></i><i></i></span> الأوراق الصغيرة تدل على حجم الذرية</div>
+        <div class="lgrow"><span class="tleaves"><i></i><i></i><i></i></span> النقاط الصغيرة تدل على حجم الذرية</div>
         <div class="lgrow"><span class="lgc leaf">اسم</span> بطاقة منقّطة: لا أبناء مسجلون</div>
         <div class="lgrow"><span class="lgc m">علي «أبو شوك»</span> ما بين « » لقب</div>
         <div class="lgrow"><b>⚭</b> متزوج من</div>
@@ -897,7 +909,7 @@ function viewTreeList(at){
       if (seen.has(p.id)) also = `<span class="alsonote">مذكور أيضاً في فرع الطرف الآخر</span>`;
       seen.add(p.id);
     }
-    const sp = p.spouse ? `<span class="cnt">⚭ ${esc(p.spouse)}</span>` : "";
+    const sp = p.spouse ? `<span class="cnt">${spLbl(p)}: ${esc(p.spouse)}</span>` : "";
     return `<li><div class="ln">
       ${kids.length ? `<button class="tog" data-id="${p.id}" aria-expanded="${open}" aria-label="${open ? "إغلاق" : "فتح"} فرع ${esc(p.name)}">${open ? "−" : "+"}</button>` : `<span class="tog ph" aria-hidden="true"></span>`}
       ${chip(p)} ${kids.length ? `<span class="cnt">${plural(kids.length, "ابن واحد", "ابنان", "أبناء", "ابناً")}</span>` : ""} ${sp} ${p.unknown ? `<span class="cnt">· ؟ ${esc(p.unknown)}</span>` : ""} ${also}
@@ -936,7 +948,7 @@ function FACTS(){
   out.push(`أكثر اسم للرجال في العائلة هو <b>${esc(mN[0][0])}</b>: يحمله ${AR(mN[0][1])} شخصاً، ويليه ${esc(mN[1][0])} (${AR(mN[1][1])}).`);
   out.push(`أكثر اسم للنساء في العائلة هو <b>${esc(fN[0][0])}</b>: تحمله ${AR(fN[0][1])} من بنات العائلة، وتليه ${esc(fN[1][0])} (${AR(fN[1][1])}).`);
   const big = [...ps].sort((a, b) => b.kids.length - a.kids.length)[0];
-  out.push(`أكبر أسرة مسجلة: <a href="${tid(big.id)}">${esc(shortName(big, 4))}</a>، ${isF(big) ? "لها" : "له"} ${AR(big.kids.length)} من الأبناء والبنات.`);
+  out.push(`أكبر أسرة مسجلة: <a href="${tid(big.id)}">${esc(shortName(big, 4))}</a>، ${isF(big) ? "لها" : "له"} ${plural(big.kids.length, "ابن واحد", "ابنان", "أبناء", "ابناً")}.`);
   // أطول سلسلة من جهة الآباء تصل إلى الجد بشير
   const fch = p => { let n = 0, q = p; while (q.father && P[q.father]) { q = P[q.father]; n++; } return q.id === ROOT ? n : 0; };
   const deep = [...ps].sort((a, b) => fch(b) - fch(a))[0];
@@ -948,9 +960,9 @@ function FACTS(){
   const rk = kidsOf(P[ROOT]).map(k => [k, descendants(k.id).size]).sort((a, b) => b[1] - a[1]);
   out.push(`أكبر فروع الجد بشير فرع <a href="${tid(rk[0][0].id)}">${esc(shortName(rk[0][0], 2))}</a> بذرية مسجلة ${AR(rk[0][1])} شخصاً، ويليه فرع ${esc(shortName(rk[1][0], 2))} (${AR(rk[1][1])}).`);
   const gens = Math.max(...ps.map(depthOf)) - 1;
-  out.push(`تمتد الشجرة ${AR(gens)} أجيال تحت الجد بشير، وفيها حتى الآن ${AR(ps.filter(isM).length)} رجلاً و${AR(ps.filter(isF).length)} امرأة.`);
+  out.push(`تمتد الشجرة ${AR(gens)} أجيال تحت الجد بشير، وفيها حتى الآن ${AR(ps.filter(isM).length)} ذكراً و${AR(ps.filter(isF).length)} أنثى.`);
   const mk = kidsOf(P[MAIN]).length;
-  out.push(`الجد محمد بشير له ${AR(mk)} من الأبناء والبنات من ثلاث زوجات، وذريته المسجلة ${AR(descendants(MAIN).size)} شخصاً.`);
+  out.push(`الجد محمد بشير له ${plural(mk, "ابن واحد", "ابنان", "أبناء", "ابناً")} من ثلاث زوجات، وذريته المسجلة ${AR(descendants(MAIN).size)} شخصاً.`);
   return FACTS_C = out.sort(() => Math.random() - .5);
 }
 function ladder(p, hl){ const up = [p, ...(() => { const a = []; let q = upParent(p); while (q) { a.push(q); q = upParent(q); } return a; })()].reverse();
@@ -1088,10 +1100,10 @@ function viewStats(){
         ${Object.entries(byGen).map(([d, n]) => `<div class="bar"><span>${genName(+d)}</span><div class="tr"><div class="fl" style="width:${Math.max(3, n / gmx * 100)}%;background:var(--gold)"></div></div><span class="v">${AR(n)}</span></div>`).join("")}
       </div></section>
       <section class="panel"><h2 style="margin-top:0">أكثر الأسماء تكراراً</h2><ol class="rank">
-        ${topN.map(([n, c]) => `<li><span>${esc(n)}</span><span class="v">${AR(c)} مرات</span></li>`).join("")}
+        ${topN.map(([n, c]) => `<li><span>${esc(n)}</span><span class="v">${plural(c, "مرة واحدة", "مرتان", "مرات", "مرة")}</span></li>`).join("")}
       </ol></section>
       <section class="panel"><h2 style="margin-top:0">أكبر الأسر</h2><ol class="rank">
-        ${big.map(p => `<li><span><a href="${hashOf(p.id)}" style="color:var(--teal);text-decoration:none">${esc(shortName(p, 3))}</a></span><span class="v">${plural(p.kids.length, "ابن واحد", "ابنان", "أبناء", "ابناً")}</span></li>`).join("")}
+        ${big.map(p => `<li><span><a href="${hashOf(p.id)}" style="color:var(--teal);text-decoration:none">${p.id === ROOT ? "الجد " : ""}${esc(shortName(p, 4))}</a></span><span class="v">${plural(p.kids.length, "ابن واحد", "ابنان", "أبناء", "ابناً")}</span></li>`).join("")}
       </ol></section>
     </div>`;
 }
@@ -1139,16 +1151,20 @@ function relationLabel(a, b, ca, cb){ // ca وcb: من الجد المشترك �
   const ab = (p, mWord, fWord) => isF(p) ? fWord : mWord;
   if (da === 0) { // a جد b
     if (db === 1) return `${pa.name} ${ab(pa,"والد","والدة")} ${pb.name}`;
-    return `${pa.name} ${ab(pa,"جد","جدة")} ${pb.name}` + (db > 2 ? ` (من الدرجة ${AR(db-1)})` : "");
+    if (db === 2) return `${pa.name} ${ab(pa,"جد","جدة")} ${pb.name}`;
+    if (db === 3) return `${pa.name} ${ab(pa,"جد","جدة")} ${ab(P[cb[2]],"والد","والدة")} ${pb.name}`;
+    return `${pa.name} ${ab(pa,"من أجداد","من جدات")} ${pb.name}`;
   }
   if (db === 0) {
     if (da === 1) return `${pa.name} ${ab(pa,"ابن","بنت")} ${pb.name}`;
-    return `${pa.name} ${ab(pa,"حفيد","حفيدة")} ${pb.name}` + (da > 2 ? ` (من الدرجة ${AR(da-1)})` : "");
+    if (da === 2) return `${pa.name} ${ab(pa,"حفيد","حفيدة")} ${pb.name}`;
+    return `${pa.name} من ذرية ${pb.name}`;
   }
   if (da === 1 && db === 1) {
         const sf = pa.father && pa.father === pb.father, sm = pa.mother && pa.mother === pb.mother;
     const g1 = pa.group && pb.group && pa.group !== pb.group;
-    return `${pa.name} و${pb.name} إخوة` + (sf && sm ? " أشقاء" : sf && !g1 ? "" : sf ? " من الأب" : " من الأم");
+    const fF = isF(pa) && isF(pb), mM = isM(pa) && isM(pb);
+    return `${pa.name} و${pb.name} ${fF ? "أختان" : mM ? "أخوان" : "أخ وأخت"}` + (sf && sm ? (fF ? " شقيقتان" : mM ? " شقيقان" : " شقيقان") : sf && !g1 ? "" : sf ? " من الأب" : " من الأم");
   }
   if (da === 1 && db === 2) { // a عم/خال b
     const par = P[cb[1]];
@@ -1162,7 +1178,7 @@ function relationLabel(a, b, ca, cb){ // ca وcb: من الجد المشترك �
   const kinW = (px, y, py) => `${ab(y,"ابن","بنت")} ${isM(px) ? (isM(py) ? "عم" : "عمة") : (isM(py) ? "خال" : "خالة")}`;
   const kinOf = (x, px, y, py) => `${kinW(px, y, py)} ${x.name}`;
   if (da === 2 && db === 2) return `${pb.name} ${kinOf(pa, P[ca[1]], pb, P[cb[1]])}`;
-  const up = (p, n) => n === 1 ? ab(p,"والد","والدة") : n === 2 ? ab(p,"جد","جدة") : ab(p,"جد","جدة") + ` من الدرجة ${AR(n-1)}`;
+  const up = (p, n) => n === 1 ? ab(p,"والد","والدة") : n === 2 ? ab(p,"جد","جدة") : ab(p,"من أجداد","من جدات");
   if (da === 1 || db === 1) { // أحدهما أخو جدّ الآخر
     const [x, cy, dy] = da === 1 ? [pa, cb, db] : [pb, ca, da];
     const y = da === 1 ? pb : pa, sib = P[cy[1]];
@@ -1174,12 +1190,18 @@ function relationLabel(a, b, ca, cb){ // ca وcb: من الجد المشترك �
     const xa = P[ca[da-1]], xb = P[cb[db-1]];
     return `${xb.name} (${ab(xb,"والد","والدة")} ${pb.name}) ${kinW(P[ca[1]], xb, P[cb[1]])} ${xa.name} (${ab(xa,"والد","والدة")} ${pa.name})`;
   }
-  if (da === db) return `${pa.name} و${pb.name} أقارب من الدرجة ${ord}: ${meet}`;
+  const GORD = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع"];
+  const gw = d => `الجيل ${GORD[d] || AR(d)}`;
+  const ff = isF(pa) && isF(pb), tn = shortName(P[top], 3), meetV = ff ? "تلتقيان" : "يلتقيان";
+  if (da === db) return `${pa.name} و${pb.name} ${meetV} في ${tn}، و${ff ? "كلتاهما" : "كلاهما"} من ${gw(da)} من ${isF(P[top]) ? "ذريتها" : "ذريته"}`;
   const [old, yng, cold, cyng, dold, dyng] = da < db ? [pa, pb, ca, cb, da, db] : [pb, pa, cb, ca, db, da];
   const anc = P[cyng[dold]];
-  if (n === 1) // old وanc أبناء عم/خال مباشرون
-    return `${anc.name} (${up(anc, dyng-dold)} ${yng.name}) ${kinOf(old, P[cold[1]], anc, P[cyng[1]])}`;
-  return `${old.name} و${anc.name} (${up(anc, dyng-dold)} ${yng.name}) أقارب من الدرجة ${ord}: ${meet}`;
+  if (n === 1) { // old وanc أبناء عم/خال مباشرون
+    const k = dyng - dold, py = P[cyng[dyng-1]];   // صلة anc بالأصغر بدقة: «جد والد/والدة …» بدل «من أجداد» حين يمكن
+    const upx = k === 1 ? ab(anc,"والد","والدة") : k === 2 ? ab(anc,"جد","جدة") : k === 3 ? `${ab(anc,"جد","جدة")} ${ab(py,"والد","والدة")}` : k === 4 ? `${ab(anc,"جد","جدة")} ${ab(P[cyng[dyng-2]],"جد","جدة")}` : ab(anc,"من أجداد","من جدات");
+    return `${old.name} ${kinW(P[cyng[1]], old, P[cold[1]])} ${anc.name}، ${upx} ${yng.name}`;
+  }
+  return `${pa.name} و${pb.name} ${meetV} في ${tn}: ${pa.name} من ${gw(da)} من ${isF(P[top]) ? "ذريتها" : "ذريته"}، و${pb.name} من ${gw(db)}`;
 }
 function viewRelation(){
   const me = ME.get();
@@ -1296,7 +1318,7 @@ function youLabel(ca, cb){
   const ab = (p, m, f) => isF(p) ? f : m;
   const myPar = P[ca[ca.length-2]];
   const myUp = (a, n) => a.id === ROOT && n > 2 ? "جدك الأكبر" : n === 1 ? ab(a,"والدك","والدتك") : n === 2 ? ab(a,"جدك","جدتك")
-    : n === 3 ? `${ab(a,"جد","جدة")} ${ab(myPar,"والدك","والدتك")}` : "من أجدادك";
+    : n === 3 ? `${ab(a,"جد","جدة")} ${ab(myPar,"والدك","والدتك")}` : n === 4 ? `${ab(a,"جد","جدة")} جدك` : "من أجدادك";
   const down = (x, n) => n === 1 ? ab(x,"ابن","بنت") : n === 2 ? ab(x,"حفيد","حفيدة") : "من ذرية";
   const kinYou = (myPar, xPar) => isM(myPar) ? (isM(xPar) ? "عمك" : "عمتك") : (isM(xPar) ? "خالك" : "خالتك");
   const kinW = (aPar, xPar) => isM(aPar) ? (isM(xPar) ? "عم" : "عمة") : (isM(xPar) ? "خال" : "خالة");
@@ -1312,8 +1334,8 @@ function youLabel(ca, cb){
   if (da === 2) { const C = P[cb[2]]; return `${down(X, db-2)} ${C.name}، ${ab(C,"ابن","بنت")} ${kinYou(P[ca[1]], P[cb[1]])}`; }
   if (db === 2) { const A = P[ca[2]]; return `${ab(X,"ابن","بنت")} ${kinW(P[ca[1]], P[cb[1]])} ${myUp(A, da-2)} ${A.name}`; }
   if (da === 3 && db === 3) { const Y = P[cb[2]]; return `${ab(X,"ابن","بنت")} ${Y.name}، ${ab(Y,"ابن","بنت")} ${kinW(P[ca[1]], P[cb[1]])} ${ab(myPar,"والدك","والدتك")}`; }
-  const n = Math.min(da, db) - 1, ord = ["","الأولى","الثانية","الثالثة","الرابعة","الخامسة"][n] || AR(n);
-  return `${ab(X,"قريبك","قريبتك")} من الدرجة ${ord}، تلتقيان في ${P[cb[0]].name}`;
+  const T = P[cb[0]];
+  return `${ab(X,"قريبك","قريبتك")}، تلتقيان في ${T.name}، ${myUp(T, da)}`;
 }
 function meBox(p){
   const me = ME.get();
@@ -1340,6 +1362,7 @@ function meBox(p){
 const ab2 = (p, m, f) => isF(p) ? f : m;
 function renderMeBar(view){
   const bar = document.getElementById("mebar"), me = ME.get();
+  const hm = document.getElementById("heroMe"); if (hm) hm.hidden = CHOOSING;   // لا يتكرر السؤال تحت مربع الاختيار
   if (me && !CHOOSING) {
     bar.innerHTML = `<div class="meline"><div class="mewrap">أنت: <a href="${hashOf(me)}">${esc(shortName(P[me], 4))}</a> ·
       <button class="linkbtn" type="button" id="mechange">تغيير</button></div></div>`;
@@ -1463,7 +1486,7 @@ function showA2HS(){
   const go = document.getElementById("a2hsgo");
   if (go) go.onclick = async () => { A2HS_EVT.prompt(); try { await A2HS_EVT.userChoice; } catch (e) {} A2HS_EVT = null; close(); };
 }
-document.getElementById("foot").innerHTML = `عائلة البشيراب · <a href="#" onclick="CHOOSING=true;setTimeout(()=>{renderMeBar('home');document.getElementById('mein').focus()},30)">اعرف صلتك بالعائلة</a> · <a href="#edit">صحّح أو أضف إلى الشجرة</a> · <a href="#fix">اقتراح أو سؤال</a> · <a href="${DATA.pdf}" download="${esc(DATA.pdfName)}">تحميل الكتاب PDF</a>`;
+document.getElementById("foot").innerHTML = `<span>عائلة البشيراب</span><a href="#" onclick="CHOOSING=true;setTimeout(()=>{renderMeBar('home');document.getElementById('mein').focus()},30)">اعرف صلتك بالعائلة</a><a href="#edit">صحّح أو أضف إلى الشجرة</a><a href="#fix">اقتراح أو سؤال</a><a href="${DATA.pdf}" download="${esc(DATA.pdfName)}">تحميل الكتاب PDF</a>`;
 // ---------- صحّح أو أضف: صفحة تعديل كاملة لكل أسرة (‎#e-1-5‎)، وصفحة بداية (‎#edit‎)، ومراجعة وإرسال (‎#edits‎).
 // التعديلات تُحفظ في جهاز المعدِّل وتظهر له فوراً، ثم يرسلها فتصل إلى صاحب الموقع ليراجعها قبل أن تُعتمد.
 const ORIG = {}; DATA.people.forEach(p => ORIG[p.id] = JSON.parse(JSON.stringify(p)));
@@ -1526,13 +1549,13 @@ function setDel(id, on){
 // ---------- الزر العائم والشريط العلوي
 function renderEditBar(v){
   const bar = document.getElementById("editbar"), fab = document.getElementById("efab");
-  const showFab = EDIT.on && EDIT.ops.length && v !== "edits" && v !== "edit";
+  const showFab = EDIT.on && EDIT.ops.length && v !== "edits" && v !== "edit" && !(v === "editfam" && document.querySelector("#app .sendnow"));   // بعد «حفظ» يظهر زر «أرسل التغييرات الآن» وحده
   fab.hidden = !showFab; document.body.classList.toggle("hasfab", !!showFab);
   if (showFab) fab.innerHTML = `مراجعة وإرسال <span class="fabn">${AR(EDIT.ops.length)}</span>`;
   if (!EDIT.on || v === "edit" || v === "edits") { bar.innerHTML = ""; return; }
   const n = EDIT.ops.length;
   bar.innerHTML = `<div class="eline"><div class="ewrap"><b>التصحيح والإضافة</b>
-    <span>${n ? `لديك ${AR(n)} ${n === 1 ? "تغيير" : n === 2 ? "تغييران" : n <= 10 ? "تغييرات" : "تغييراً"} لم ${n === 2 ? "يُرسلا" : "تُرسل"} بعد` : "اضغط «صحّح أو أضف» عند أي شخص"}</span>
+    <span>${n ? `لديك ${plural(n, "تغيير واحد", "تغييران", "تغييرات", "تغييراً")} ${n === 1 ? "لم يُرسل" : n === 2 ? "لم يُرسلا" : "لم تُرسل"} بعد` : "اضغط «صحّح أو أضف» عند أي شخص"}</span>
     <span style="flex:1"></span>
     <a class="btn ghost" href="#edit">${n ? "المساعدة" : "المساعدة والخروج"}</a></div></div>`;
 }
@@ -1545,7 +1568,7 @@ function viewEditStart(){
     <div class="panel editp"><div class="searchbox big" id="esearch" style="max-width:none"><input id="e-find" type="search" placeholder="اكتب الاسم…" autocomplete="off"><div class="results"></div></div></div>
     <p style="font-size:17px">أو <a href="#tree" id="e-tree" style="color:var(--teal);font-weight:700">تصفّح الشجرة</a> واضغط «صحّح أو أضف» عند أي شخص.</p>
     ${EDIT.on ? `<div class="panel" style="margin-top:22px"><h2 style="margin-top:0;font-size:18px">الخروج من التصحيح</h2>
-      ${n ? `<p style="margin:0 0 10px">لديك ${AR(n)} تغييرات لم تُرسل بعد. إذا خرجت ستُحذف.</p>
+      ${n ? `<p style="margin:0 0 10px">لديك ${plural(n, "تغيير واحد", "تغييران", "تغييرات", "تغييراً")} ${n === 1 ? "لم يُرسل" : n === 2 ? "لم يُرسلا" : "لم تُرسل"} بعد. إذا خرجت ${n <= 2 ? (n === 1 ? "سيُحذف" : "سيُحذفان") : "ستُحذف"}.</p>
         <div class="row3"><a class="btn" href="#edits">أرسلها أولاً</a>
         <button class="btn ghost" type="button" id="e-quit" style="color:#9b2c2c">احذفها واخرج</button></div>`
       : `<button class="btn ghost" type="button" id="e-quit">خروج</button>`}</div>` : ""}`;
@@ -1574,7 +1597,7 @@ function kidRow(k){
   return `<div class="krow ${k.delReq ? "del" : ""}" data-id="${k.id}">
     <span class="ksym ${G[k.gender]}" aria-hidden="true">${k.gender ? "●" : "؟"}</span>
     <input class="kname" value="${esc(k.name)}" aria-label="الاسم">
-    <div class="kctl"><label class="kdead"><input type="checkbox" ${k.dead ? "checked" : ""}>(ر)</label>
+    <div class="kctl"><label class="kdead"><input type="checkbox" ${k.dead ? "checked" : ""}>${isF(k) ? "متوفاة" : "متوفى"}</label>
     <button type="button" class="kdel">${k.delReq ? "تراجع" : "حذف"}</button>
     <a class="kfam" href="${eid(k.id)}">${isF(k) ? "أسرتها" : "أسرته"} ←</a></div>
   </div>`;
@@ -1584,7 +1607,7 @@ function newKidRow(gkey){
   return `<div class="krow new" data-g="${esc(gkey)}">
     <input class="kname" placeholder="اسم الابن أو البنت" aria-label="الاسم">
     <div class="kctl"><div class="seg sm"><label><input type="radio" name="kg${n}" value="ذكر">ابن</label><label><input type="radio" name="kg${n}" value="أنثى">بنت</label></div>
-    <label class="kdead"><input type="checkbox">(ر)</label>
+    <label class="kdead"><input type="checkbox">متوفى</label>
     <button type="button" class="kdel kx" aria-label="إزالة السطر">✕</button></div>
   </div>`;
 }
@@ -1634,7 +1657,12 @@ function viewEditFamily(id){
   let dirty = false;
   app.oninput = () => { dirty = true; };
   const st = document.getElementById("ef-st");
-  const err = (t, el) => { st.className = "emsg err"; st.textContent = t; if (el) { el.focus(); el.scrollIntoView({block: "center"}); } return false; };
+  const err = (t, el) => { st.className = "emsg err"; st.textContent = t;
+    app.querySelectorAll(".ferr").forEach(x => x.remove());
+    if (el) { const box = el.closest(".krow, .fld") || el.parentNode;   // الرسالة بجانب الحقل نفسه لا في أسفل الصفحة فقط
+      box.insertAdjacentHTML("beforeend", `<div class="ferr" role="alert">${esc(t)}</div>`);
+      el.focus(); el.scrollIntoView({block: "center"}); }
+    return false; };
   const wireRows = root => {
     root.querySelectorAll(".kdel").forEach(b => b.onclick = () => { dirty = true;
       const row = b.closest(".krow");
@@ -1659,7 +1687,7 @@ function viewEditFamily(id){
     if (!name.value.trim()) return err("اكتب الاسم.", name);
     // تحقّق من الأسطر الجديدة قبل أي حفظ
     const fresh = [...app.querySelectorAll(".krow.new")].filter(r => r.querySelector(".kname").value.trim());
-    for (const r of fresh) if (!r.querySelector("input[type=radio]:checked")) return err(`اختر «ابن» أو «بنت» لـ ${r.querySelector(".kname").value.trim()}.`, r.querySelector(".kname"));
+    for (const r of fresh) if (!r.querySelector("input[type=radio]:checked")) return err(`اختر «ابن» أو «بنت» لـ«${r.querySelector(".kname").value.trim()}».`, r.querySelector(".kname"));
     for (const r of app.querySelectorAll(".krow:not(.new)")) if (!r.querySelector(".kname").value.trim()) return err("لا تترك اسماً فارغاً. لحذف شخص اضغط «حذف» بجانبه.", r.querySelector(".kname"));
     setFields(id, {name: name.value.trim(), dead: document.getElementById("ef-dead").checked,
       spouse: document.getElementById("ef-spouse").value.trim(), alias: document.getElementById("ef-alias").value.trim(),
